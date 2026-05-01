@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Samila 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(120deg,#0f1220,#1a1f3a);
+      color:white;
+      overflow-y:auto;
+    }
+
+    header{
+      padding:18px 0;
+      text-align:center;
+      background:rgba(23,26,43,0.8);
+      backdrop-filter:blur(10px);
+      box-shadow:0 5px 20px rgba(0,0,0,.4);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    nav{margin-top:10px}
+
+    nav a{
+      margin:0 12px;
+      cursor:pointer;
+      color:#aaa;
+      text-decoration:none;
+      font-weight:500;
+      font-size:14px;
+      position:relative;
+      transition:.3s;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      bottom:-5px;
+      left:0;
+      background:#ff4d6d;
+      transition:.3s;
+    }
+
+    nav a:hover{color:white}
+    nav a:hover::after{width:100%}
+
+    .page{display:none;padding:25px;animation:fade .4s}
+    .active{display:block}
+
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+
+    .card{
+      background:rgba(23,26,43,0.9);
+      padding:30px;
+      border-radius:20px;
+      margin:20px auto;
+      max-width:700px;
+      box-shadow:0 20px 40px rgba(0,0,0,.5);
+    }
+
+    button{
+      padding:12px 20px;
+      margin:8px;
+      border:none;
+      background:#ff4d6d;
+      color:white;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:15px;
+      font-weight:600;
+      box-shadow:0 8px 20px rgba(255,77,109,.4);
+      transition:.25s;
+    }
+
+    button:hover{
+      transform:translateY(-2px) scale(1.05);
+      box-shadow:0 12px 25px rgba(255,77,109,.6);
+    }
+
+    h1,h2{text-align:center}
+
+    .heart{font-size:30px;text-align:center;animation:pulse 1s infinite}
+
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.2)}
+    }
+
+    .fall-heart{
+      position:fixed;
+      top:-10px;
+      color:#ff4d6d;
+      font-size:18px;
+      animation:fall linear infinite;
+      pointer-events:none;
+    }
+
+    @keyframes fall{
+      0%{transform:translateY(-10vh)}
+      100%{transform:translateY(110vh);opacity:0}
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Para Samila 💖</h2>
+  <nav>
+    <a onclick="go('home')">Início</a>
+    <a onclick="go('mensagens')">Mensagens</a>
+    <a onclick="go('carta')">Carta</a>
+    <a onclick="go('pedido')">Pedido</a>
+  </nav>
+</header>
+
+<div id="home" class="page active">
+  <div class="card">
+    <h1 id="titulo"></h1>
+    <p style="text-align:center">Eu fiz isso porque você é especial pra mim 💖</p>
+    <div class="heart">❤️</div>
+  </div>
+</div>
+
+<div id="mensagens" class="page">
+  <div class="card">
+    <h2>Mensagens 💌</h2>
+    <p id="msg" style="text-align:center">Clique abaixo...</p>
+    <div style="text-align:center">
+      <button onclick="novaMensagem()">Ver mensagem 💖</button>
+    </div>
+  </div>
+</div>
+
+<div id="carta" class="page">
+  <div class="card">
+    <h2>Carta ❤️</h2>
+    <p>
+      Samila...<br><br>
+      Você é uma pessoa incrível. Seu jeito, seu sorriso, sua presença... tudo em você chama atenção de um jeito especial.<br><br>
+      Eu admiro você de verdade, não só pelo que vejo, mas pelo que sinto quando estou falando com você.<br><br>
+      Obrigado por cada momento, cada conversa, cada detalhe. Pode parecer simples, mas pra mim não é.<br><br>
+      Você faz diferença.<br><br>
+      Eu gosto de você... de verdade ❤️
+    </p>
+  </div>
+</div>
+
+<div id="pedido" class="page">
+  <div class="card" style="text-align:center">
+    <h2>Samila...</h2>
+    <h1>Quer tentar algo comigo? 💖</h1>
+    <button onclick="aceitou()">SIM ❤️</button>
+    <button onmouseover="fugir(this)">NÃO 😅</button>
+    <p id="resposta"></p>
+  </div>
+</div>
+
+<script>
+function go(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById(p).classList.add('active');
+}
+
+const texto="Oi Samila... 💖";
+let i=0;
+function digitar(){
+  if(i<texto.length){
+    document.getElementById('titulo').innerHTML+=texto.charAt(i);
+    i++;
+    setTimeout(digitar,80);
+  }
+}
+digitar();
+
+const mensagens=[
+  'Você me faz bem ❤️',
+  'Eu gosto muito de você 💖',
+  'Você é especial pra mim 🌹',
+  'Penso em você todo dia 💭'
+];
+
+function novaMensagem(){
+  const m=mensagens[Math.floor(Math.random()*mensagens.length)];
+  document.getElementById('msg').innerText=m;
+}
+
+function aceitou(){
+  document.getElementById('resposta').innerText=
+  'Samila... obrigado por aceitar ❤️ Eu prometo cuidar de você, te respeitar, te fazer sorrir e estar do seu lado nos momentos bons e difíceis. Eu quero construir algo lindo com você 💖';
+  coracoes();
+}
+
+// 🔥 NOVO SISTEMA DO NÃO
+let tentativas = 0;
+
+function fugir(btn){
+  tentativas++;
+
+  btn.style.position='absolute';
+  btn.style.top=Math.random()*80+'%';
+  btn.style.left=Math.random()*80+'%';
+
+  const resposta = document.getElementById('resposta');
+
+  const frases = [
+    'Tem certeza disso? 😢',
+    'Pensa melhor... 💭',
+    'Olha o botão do SIM ali 😏',
+    'Vai, tenta de novo ❤️'
+  ];
+
+  resposta.innerText = frases[Math.floor(Math.random()*frases.length)];
+
+  if(tentativas >= 5){
+    resposta.innerText = 'Tá bom... eu sei que no fundo você quer clicar no SIM 😄❤️';
+  }
+}
+
+function coracoes(){
+  for(let i=0;i<40;i++){
+    let h=document.createElement('div');
+    h.className='fall-heart';
+    h.innerText='❤️';
+    h.style.left=Math.random()*100+'%';
+    h.style.animationDuration=(Math.random()*3+2)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
